@@ -1,0 +1,41 @@
+#servlet code
+package com.TemperatureConverter;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/converter")
+public class ConverterServlet extends
+HttpServlet{
+	public void service(HttpServletRequest req,HttpServletResponse res) throws IOException {
+		Double celsius=Double.parseDouble(req.getParameter("celsius"));
+		Double F=(celsius*9/5)+32;
+		PrintWriter out=res.getWriter();
+		out.println("<html><body>");
+		out.println("<h2>Celsius to Fahrenheit</h2>");
+		out.println("<b>Fahrenheit="+F+"</b>");
+		out.println("</body></html>");
+	}
+}
+
+#HTML code
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Temperature Converter</title>
+</head>
+<body>
+<h2>Temperature Converter</h2>
+<form action="converter" method="post">
+Enter temperature in celsius:
+<input type="text" name="celsius"><br><br>
+<input type="submit" name="convert">
+</form>
+</body>
+</html>
